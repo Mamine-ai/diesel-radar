@@ -9,3 +9,4 @@ mlruns/
 dbt/target/
 dbt/logs/
 *.swp
+notes/
