@@ -1,32 +1,24 @@
-# Entscheidungsprotokoll (Decision Log)
+# Decision Log
 
-## 001 – Projektauftrag Version 2 freigegeben
-- Datum: 24.11.2026
-- Status: angenommen
-- Kontext: Version 1 enthielt Tippfehler, einen Widerspruch (Kernfrage vs. H4), nicht widerlegbare Hypothesen und einen Ausgangswert aus nur einem Tag.
-- Entscheidung: Projektauftrag wird als Version 2 überarbeitet und freigegeben.
-- Alternativen: Version 1 behalten und Fehler später korrigieren (verworfen: Fehler hätten die Analyse verfälscht).
-- Folgen: Die Pipline muss zusätzlich den Marktpreis berchnen: den ungewichteten  Ø-Dieselpreis aller Stationen im Umkreis von 30 km um Kehl, im selben Zeitraum wie der bezahlte Preis. Die Flottendaten sind fiktiv, deshalb gilt der Ausgangswert 0 ct/l als Annahme (Flotte tankt zum Marktdurchschnitt), bis echte Tankdaten vorliegen
-
-- Wer: Auftraggeber
-
-
+## 001 – Project charter version 2 approved
+- Date: 24.11.2026
+- Status: accepted
+- Context: Version 1 had typos, a conflict (main question vs. H4), hypotheses that could not be rejected, and a baseline based on only one day.
+- Decision: The project charter is reworked as version 2 and approved.
+- Options:
+  - Keep version 1 and fix the errors later. Rejected: the errors would have made the analysis wrong.
+- Result: The pipeline must also calculate the market price. This is the average diesel price of all stations within 30 km of Kehl, not weighted, in the same time period as the paid price. The fleet data is made-up, so the baseline of 0 ct/l is an assumption (the fleet pays the market average) until real refuel data exists.
+- Who: client
 
 
-
-## 002 – KPI wird relativ zum Marktdurchschnitt gemessen
-- Datum: 22.11.2026
-- Status: angenommen
-
-- Kontext: Der Dieselpreis hängt stark vom Ölpreis ab, auf den die Flotte keinen Einfluss hat. Würde man den bezahlten Preis mit einem festen früheren Wert (z. B. Oktober 2026) vergleichen, könnte ein fallender Ölpreis einen Erfolg vortäuschen und ein steigender Ölpreis einen Misserfolg.
-
-- Entscheidung: Die Ersparnis wird als Marktpreis minus bezahlter Preis im gleichen Zeitraum gemessen (in ct/l). Marktpreis = Ø aller Stationen im Umkreis von 30 km um Kehl (ungewichtet), bezahlter Preis = Ø der Flotte (gewichtet nach Litern). Ausgangswert 0 ct/l, Erfolg ab 3 ct/l unter Markt.
-
-- Alternativen:
-  - Absoluter Preis vs. Oktober 2026: verworfen, weil Ölpreis-Schwankungen das Ergebnis verfälschen.
-  - Vergleich mit dem Vormonat: verworfen, weil der Vergleichswert mitwandert und die Ersparnis mit der Zeit immer kleiner erscheint.
-  - Vergleich mit dem Vorjahresmonat: verworfen, weil Ölpreis und Marktlage ein Jahr später ganz anders sein können.
-
-
-  - Folgen: docs/projektauftrag.md ist die verbindliche Grundlage für alle weiteren Schritte.
-- Wer: Auftraggeber
+## 002 – KPI is measured against the market average
+- Date: 22.11.2026
+- Status: accepted
+- Context: The diesel price depends a lot on the oil price, and the fleet has no control over it. If we compare the paid price with a fixed old value (for example October 2026), a falling oil price could look like a success, and a rising oil price like a failure.
+- Decision: Savings = market price minus paid price, in the same time period (in ct/l). Market price = average of all stations within 30 km of Kehl (not weighted). Paid price = average of the fleet (weighted by liters). Baseline 0 ct/l. Success from 3 ct/l below market.
+- Options:
+  - Absolute price vs. October 2026. Rejected: oil price changes would distort the result.
+  - Compare with the month before. Rejected: the reference moves too, so the saving looks smaller over time.
+  - Compare with the same month last year. Rejected: oil price and market can be very different one year later.
+- Result: docs/project_charter.md is the main reference for all next steps.
+- Who: client

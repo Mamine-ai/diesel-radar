@@ -1,4 +1,4 @@
-"""Phase 2.2 – Live-Dieselpreise von der Tankerkönig-API abrufen."""
+"""Phase 2.2 – Fetch live diesel prices from the Tankerkönig API."""
 
 import json
 from datetime import datetime
@@ -9,15 +9,15 @@ import httpx
 from diesel_radar.config import RAW, get_secret
 
 BASE_URL = "https://creativecommons.tankerkoenig.de/json"
-CHUNK_SIZE = 10  # Die API erlaubt max. 10 Stations-IDs pro Anfrage
+CHUNK_SIZE = 10  # The API allows max. 10 station IDs per request
 
 
 def load_station_ids(stations_file: Path) -> list[str]:
-    """Liest die Stations-IDs aus stations.json."""
+    """Read the station IDs from stations.json."""
     with stations_file.open(encoding="utf-8") as f:
         data = json.load(f)
 
-    # stations.json kann eine Liste sein oder ein Dict mit Schlüssel "stations"
+    # stations.json can be a list or a dict with the key "stations"
     if isinstance(data, dict):
         data = data.get("stations", [])
 
@@ -25,7 +25,7 @@ def load_station_ids(stations_file: Path) -> list[str]:
 
 
 def fetch_prices(station_ids: list[str], api_key: str) -> dict:
-    """Fragt die aktuellen Preise ab – in Paketen à 10 IDs."""
+    """Get the current prices, in batches of 10 IDs."""
     all_prices = {}
 
     for i in range(0, len(station_ids), CHUNK_SIZE):
@@ -39,13 +39,13 @@ def fetch_prices(station_ids: list[str], api_key: str) -> dict:
         if result.get("ok"):
             all_prices.update(result.get("prices", {}))
         else:
-            print(f"⚠️  Paket {i // CHUNK_SIZE + 1}: {result.get('message')}")
+            print(f"⚠️  Batch {i // CHUNK_SIZE + 1}: {result.get('message')}")
 
     return all_prices
 
 
 def save_prices(prices: dict) -> Path:
-    """Speichert die Rohdaten mit Zeitstempel (Datum + Uhrzeit)."""
+    """Save the raw data with a timestamp (date + time)."""
     now = datetime.now()
     output_file = RAW / f"prices_{now:%Y-%m-%dT%H-%M}.json"
 
@@ -65,14 +65,14 @@ def main() -> None:
 
     stations_file = RAW / "stations.json"
     if not stations_file.exists():
-        raise SystemExit(f"❌ {stations_file} fehlt – zuerst fetch_stations ausführen")
+        raise SystemExit(f"❌ {stations_file} is missing – run fetch_stations first")
 
     station_ids = load_station_ids(stations_file)
-    print(f"📍 {len(station_ids)} Stationen geladen")
+    print(f"📍 {len(station_ids)} stations loaded")
 
     prices = fetch_prices(station_ids, api_key)
     output_file = save_prices(prices)
-    print(f"✅ {len(prices)} Preise gespeichert → {output_file}")
+    print(f"✅ {len(prices)} prices saved → {output_file}")
 
 
 if __name__ == "__main__":

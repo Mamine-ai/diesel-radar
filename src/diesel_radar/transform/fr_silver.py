@@ -8,36 +8,36 @@ from diesel_radar.geo import dist_to_kehl_km
 
 start = time.perf_counter()
 
-# Bronze einlesen
+# Read bronze
 df = pd.read_parquet(BRONZE / "fr_prices_67.parquet")
 n0 = len(df)
-print(f"Bronze Zeilen gesamt:        {n0}")
+print(f"Bronze rows total:           {n0}")
 
-# Regel 1: Nur Diesel (Gazole)
+# Rule 1: diesel only (Gazole)
 df = df[df["fuel"] == "Gazole"]
 n1 = len(df)
-print(f"Nach Fuel=Gazole:            {n1}  (entfernt: {n0 - n1})")
+print(f"After fuel = Gazole:         {n1}  (removed: {n0 - n1})")
 
-# Regel 2: Koordinaten vorhanden
+# Rule 2: coordinates must exist
 df = df.dropna(subset=["lat", "lon"])
 n2 = len(df)
-print(f"Nach Koordinaten vorhanden:  {n2}  (entfernt: {n1 - n2})")
+print(f"After coordinates check:     {n2}  (removed: {n1 - n2})")
 
-# Regel 3: Preis-Plausibilität 1.00–3.50 €
+# Rule 3: price check 1.00–3.50 €
 df = df[(df["price"] >= 1.00) & (df["price"] <= 3.50)]
 n3 = len(df)
-print(f"Nach Preis-Plausibilität:    {n3}  (entfernt: {n2 - n3})")
+print(f"After price check:           {n3}  (removed: {n2 - n3})")
 
-# Distanz zu Kehl berechnen
+# Distance to Kehl
 df["dist_km"] = df.apply(lambda row: dist_to_kehl_km(row["lat"], row["lon"]), axis=1)
 
-# Regel 4: Innerhalb 30km-Radius um Kehl
+# Rule 4: inside the 30 km radius around Kehl
 df = df[df["dist_km"] <= RADIUS_KM]
 n4 = len(df)
-print(f"Nach Radius {RADIUS_KM}km um Kehl:     {n4}  (entfernt: {n3 - n4})")
+print(f"After {RADIUS_KM} km radius around Kehl: {n4}  (removed: {n3 - n4})")
 
-print(f"Stationen im Radius:         {df['station_id'].nunique()}")
-print(f"Ø Diesel-Preis:              {df['price'].mean():.3f} €")
+print(f"Stations in radius:          {df['station_id'].nunique()}")
+print(f"Avg diesel price:            {df['price'].mean():.3f} €")
 
 
 WAREHOUSE.parent.mkdir(parents=True, exist_ok=True)
@@ -46,5 +46,5 @@ con.sql("DROP TABLE IF EXISTS silver_fr_prices")
 con.sql("CREATE TABLE silver_fr_prices AS SELECT * FROM df")
 con.close()
 
-print(f"Gespeichert: silver_fr_prices → {WAREHOUSE}")
-print(f"Laufzeit: {time.perf_counter() - start:.1f} s")
+print(f"Saved: silver_fr_prices → {WAREHOUSE}")
+print(f"Runtime: {time.perf_counter() - start:.1f} s")

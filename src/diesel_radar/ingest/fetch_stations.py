@@ -6,7 +6,7 @@ from diesel_radar.config import RAW, get_secret
 
 
 def fetch_stations() -> list[dict]:
-    """Tankstellen im Umkreis von Kehl abrufen."""
+    """Fetch fuel stations around Kehl."""
     api_key = get_secret("TANKERKOENIG_API_KEY")
     url = (
         "https://creativecommons.tankerkoenig.de/json/list.php"
@@ -16,7 +16,7 @@ def fetch_stations() -> list[dict]:
     response.raise_for_status()
     data = response.json()
     stations = data.get("stations", [])
-    print(f"✅ {len(stations)} Tankstellen gefunden")
+    print(f"✅ {len(stations)} stations found")
     return stations
 
 
@@ -25,4 +25,4 @@ if __name__ == "__main__":
     stations = fetch_stations()
     out = RAW / "stations.json"
     out.write_text(json.dumps(stations, indent=2, ensure_ascii=False))
-    print(f"💾 Gespeichert: {out}")
+    print(f"💾 Saved: {out}")

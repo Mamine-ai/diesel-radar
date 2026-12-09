@@ -3,14 +3,14 @@ import time
 import pandas as pd
 from lxml import etree
 
-from diesel_radar.config import BRONZE, RAW  # Namen aus config.py übernehmen
+from diesel_radar.config import BRONZE, RAW
 
 start = time.perf_counter()
 
 XML_FILE = RAW / "fr" / "PrixCarburants_annuel_2026.xml"
 
-count = 0
-zeilen = 0
+n_stations = 0
+n_rows = 0
 rows = []
 
 
@@ -26,7 +26,7 @@ for _event, elem in etree.iterparse(str(XML_FILE), events=("end",), tag="pdv"):
         for prix in elem.findall("prix"):
             if prix.get("nom") is None:
                 continue
-            preis = float(prix.get("valeur"))
+            price = float(prix.get("valeur"))
             rows.append(
                 {
                     "station_id": int(elem.get("id")),
@@ -36,13 +36,13 @@ for _event, elem in etree.iterparse(str(XML_FILE), events=("end",), tag="pdv"):
                     "lon": lon,
                     "fuel": prix.get("nom"),
                     "ts": prix.get("maj"),
-                    "price": preis,
+                    "price": price,
                 }
             )
-            zeilen += 1
-        count += 1
+            n_rows += 1
+        n_stations += 1
 
-    elem.clear()  # gibt den Speicher der Station wieder frei
+    elem.clear()  # free the memory of this station
 
 
 df = pd.DataFrame(rows)
@@ -51,6 +51,6 @@ BRONZE.mkdir(parents=True, exist_ok=True)
 out = BRONZE / "fr_prices_67.parquet"
 df.to_parquet(out, index=False)
 
-print("Stationen:", count, "Zeilen:", zeilen)
-print("Gespeichert:", out)
-print(f"Laufzeit: {time.perf_counter() - start:.1f}s")
+print("Stations:", n_stations, "Rows:", n_rows)
+print("Saved:", out)
+print(f"Runtime: {time.perf_counter() - start:.1f} s")

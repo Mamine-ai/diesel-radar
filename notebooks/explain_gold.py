@@ -24,7 +24,7 @@ print(
         r.station_id,
         ROUND(r.avg_dev_ct, 2) AS ct,
         r.n_hours,
-        COUNT(s.ts)            AS n_meldungen
+        COUNT(s.ts)            AS n_reports
     FROM gold_fr_station_rank r
     JOIN silver_fr_prices s ON r.station_id = s.station_id
     GROUP BY r.station_id, r.avg_dev_ct, r.n_hours
