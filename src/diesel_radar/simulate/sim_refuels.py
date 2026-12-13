@@ -9,7 +9,7 @@ from diesel_radar.config import WAREHOUSE
 N_STOPS = 10000
 SEED = 42
 DETOUR_COST_CT = 3.1
-LITERS_PER_YEAR = 15_840
+EUR_PER_CT_PER_YEAR = 15_840  # 1,584,000 l/year fleet -> 1 ct/l saved = 15,840 EUR/year
 SUCCESS_THRESHOLD_CT = 3.0
 start = time.perf_counter()
 con = duckdb.connect(str(WAREHOUSE))
@@ -107,7 +107,7 @@ savings_a_ct = (avg_market - avg_a) * 100
 savings_b_ct = (avg_market - avg_b) * 100
 savings_b_net_ct = savings_b_ct - DETOUR_COST_CT
 
-annual_value_eur = savings_b_net_ct * LITERS_PER_YEAR / 100
+annual_value_eur = savings_b_net_ct * EUR_PER_CT_PER_YEAR
 success = savings_b_net_ct >= SUCCESS_THRESHOLD_CT
 
 print(f"Stops without price_b: {result['price_b'].isna().sum()}")
