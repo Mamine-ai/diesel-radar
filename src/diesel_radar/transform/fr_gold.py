@@ -8,7 +8,7 @@ start = time.perf_counter()
 
 con = duckdb.connect(str(WAREHOUSE))
 
-MAX_PRICE_AGE_DAYS = 7
+MAX_PRICE_AGE_DAYS = 14
 
 # a) Hourly grid + ASOF JOIN -> gold_fr_price_hourly
 
