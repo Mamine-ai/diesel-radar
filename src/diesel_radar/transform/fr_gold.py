@@ -8,10 +8,12 @@ start = time.perf_counter()
 
 con = duckdb.connect(str(WAREHOUSE))
 
+MAX_PRICE_AGE_DAYS = 7
+
 # a) Hourly grid + ASOF JOIN -> gold_fr_price_hourly
 
 con.sql("""
-    CREATE OR  REPLACE TABLE gold_fr_price_hourly AS
+    CREATE OR  REPLACE TEMP TABLE hourly_all AS
 
     WITH
     bounds AS (
@@ -40,13 +42,37 @@ con.sql("""
        h.station_id,
        h.dist_km,
        h.hour_ts,
-       s.price
+       s.price,
+       s.ts AS report_ts
     FROM hours h
     ASOF JOIN silver_fr_prices s
          ON h.station_id = s.station_id AND h.hour_ts >= s.ts
+         
 
     """)
 
+n_removed = con.sql(f""" 
+    SELECT COUNT(*) 
+    FROM hourly_all
+    WHERE hour_ts - report_ts > INTERVAL ({MAX_PRICE_AGE_DAYS}) DAY 
+
+
+""").fetchall()[0][0]
+
+
+print(f"Stale station-hours removed(> {MAX_PRICE_AGE_DAYS} days): {n_removed}")
+
+
+con.sql(f"""  
+CREATE OR REPLACE TABLE gold_fr_price_hourly AS 
+SELECT * 
+FROM hourly_all
+WHERE hour_ts - report_ts <= INTERVAL ({MAX_PRICE_AGE_DAYS}) DAY
+
+
+
+
+""")
 
 # b) Price profile: avg price per weekday * hour -> 168 rows
 
