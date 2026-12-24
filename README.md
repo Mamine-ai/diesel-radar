@@ -98,4 +98,4 @@ own German time series · price forecast (LightGBM)
 
 ## Author
 
-Mohammed Amine Laabidi · Building data pipelines to solve real logistics problems.
+Mohammed Amine Laabidi · Logistics trainee with a finance background · Building data pipelines to solve real logistics problems.
