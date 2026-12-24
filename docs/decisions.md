@@ -29,7 +29,7 @@
 - Date: 2026-11-26
 - Status: accepted
 - Context: We have no real fuel card data, so we cannot see which price a fleet actually pays.
-- Decision: We simulate 10,000 refuel stops with a fixed seed (42) :strategy A picks a random station, strategy B the cheapest of the top 5.
+- Decision: We simulate 10,000 refuel stops with a fixed seed (42):strategy A picks a random station, strategy B the cheapest of the top 5.
 - Options: Real fuel card data (not public); assume the fleet always pays the market average (no control group to check the simulation).
 - Result: Strategy A works as a health check (saves ~0 ct/l). The fleet (40 trucks, 1,584,000 l per year) is an assumption from `project_charter.md`.
 - Who: client
