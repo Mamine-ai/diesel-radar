@@ -181,6 +181,19 @@ con.sql("""
     ORDER BY station_id, ts
 """).show()
 
+
+# %% price_b
+
+wh.sql("""
+    SELECT 
+        AVG(market_price) as avg_market,
+        AVG(price_b) as avg_price_b,
+        AVG((market_price - price_b) * 100) as savings_ct,
+        COUNT(*) as n_rows
+    FROM sim_fr_refuels
+    WHERE price_b IS NOT NULL
+""").df()
+
 # %%
 wh.close()
 
