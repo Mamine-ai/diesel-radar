@@ -70,6 +70,8 @@ uv run python -m diesel_radar.ingest.fr_history
 uv run python -m diesel_radar.transform.fr_silver
 uv run python -m diesel_radar.transform.fr_gold
 uv run python -m diesel_radar.simulate.sim_refuels
+uv run streamlit run app/streamlit_app.py
+
 ```
 
 ## Tech stack (in use)
