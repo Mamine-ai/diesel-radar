@@ -1,0 +1,64 @@
+
+============================================================
+TABELLE: gold_fr_price_by_hour
+============================================================
+  column_name data_type
+0     weekday    BIGINT
+1        hour    BIGINT
+2   avg_price    DOUBLE
+   weekday  hour  avg_price
+0        0     0   2.115988
+
+============================================================
+TABELLE: gold_fr_price_hourly
+============================================================
+  column_name  data_type
+0  station_id     BIGINT
+1     dist_km     DOUBLE
+2     hour_ts  TIMESTAMP
+3       price     DOUBLE
+4   report_ts  TIMESTAMP
+   station_id    dist_km             hour_ts  price           report_ts
+0    67310004  26.165583 2026-02-26 11:00:00  1.665 2026-02-26 00:01:00
+
+============================================================
+TABELLE: gold_fr_station_rank
+============================================================
+  column_name data_type
+0  station_id    BIGINT
+1     dist_km    DOUBLE
+2     n_hours    BIGINT
+3   n_reports    BIGINT
+4  avg_dev_ct    DOUBLE
+   station_id   dist_km  n_hours  n_reports  avg_dev_ct
+0    67000026  1.624576     4669        166   -9.589987
+
+============================================================
+TABELLE: silver_fr_prices
+============================================================
+  column_name  data_type
+0  station_id     BIGINT
+1          cp    VARCHAR
+2       ville    VARCHAR
+3         lat     DOUBLE
+4         lon     DOUBLE
+5        fuel    VARCHAR
+6          ts  TIMESTAMP
+7       price     DOUBLE
+8     dist_km     DOUBLE
+   station_id     cp       ville  ...                  ts  price   dist_km
+0    67000002  67000  STRASBOURG  ... 2026-01-02 12:03:26  1.599  5.094617
+
+[1 rows x 9 columns]
+
+============================================================
+TABELLE: sim_fr_refuels
+============================================================
+    column_name  data_type
+0       stop_id     BIGINT
+1       hour_ts  TIMESTAMP
+2  market_price     DOUBLE
+3       price_a     DOUBLE
+4       price_b     DOUBLE
+   stop_id             hour_ts  market_price  price_a  price_b
+0        1 2026-01-30 10:00:00      1.689763    1.643    1.639
