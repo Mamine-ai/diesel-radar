@@ -9,10 +9,19 @@ RAW = DATA / "raw"
 BRONZE = DATA / "bronze"
 WAREHOUSE = ROOT / "warehouse.duckdb"
 
+
+# Geographical parameters
 KEHL_LAT = 48.57
 KEHL_LON = 7.81
 RADIUS_KM = 30
 
+# Simulation parameters
+DETOUR_COST_CT = 3.1
+EUR_PER_CT_PER_YEAR = 15_840
+SUCCESS_THRESHOLD_CT = 3.0
+
+
+# Date range
 START_DATE = "2025-01-01"
 
 load_dotenv()

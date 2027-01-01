@@ -2,8 +2,12 @@ import duckdb
 import plotly.graph_objects as go
 import streamlit as st
 
-from diesel_radar.config import WAREHOUSE
-from diesel_radar.simulate.sim_refuels import DETOUR_COST_CT
+from diesel_radar.config import (
+    DETOUR_COST_CT,
+    EUR_PER_CT_PER_YEAR,  # noqa: F401
+    SUCCESS_THRESHOLD_CT,  # noqa: F401
+    WAREHOUSE,
+)
 
 st.set_page_config(page_title="Diesel Radar", layout="wide")
 
@@ -103,8 +107,8 @@ fig = go.Figure(
 
 
 fig.update_layout(
-    title="Cheapest hours: weekday: weekday * hour",
-    xaxis_title="Hour_of day",
+    title="Cheapest hours: weekday * hour",
+    xaxis_title="Hour of day",
     yaxis_title="Weekday (0=Sun, 6=Sat)",
     height=400,
 )
@@ -245,4 +249,4 @@ fig.update_layout(
 )
 
 st.plotly_chart(fig, use_container_width=True)
-st.write("Strategy B (green) saves more at most stoped compared to Strategy A (blue).")
+st.write("Strategy B (green) saves more at most stops compared to Strategy A (blue).")
